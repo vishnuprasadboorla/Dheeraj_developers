@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dheeraj Developers - Premium Real Estate</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(23, 42, 58, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s;
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #c9a961, #e6d5a8);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #c9a961;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background: #c9a961;
+            margin: 4px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-8px, 6px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-8px, -6px);
+        }
+
+        /* Hero Section with Video Carousel */
+        .hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero-carousel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-nav {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .hero-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .hero-dot.active {
+            background: #c9a961;
+            width: 40px;
+            border-radius: 6px;
+            border-color: #fff;
+        }
+
+        .hero-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(201, 169, 97, 0.7);
+            color: #fff;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .hero-arrow:hover {
+            background: rgba(201, 169, 97, 1);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .hero-arrow.prev {
+            left: 30px;
+        }
+
+        .hero-arrow.next {
+            right: 30px;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(23, 42, 58, 0.85), rgba(23, 42, 58, 0.4));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .hero-content {
+            color: #fff;
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: #c9a961;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #e6d5a8;
+            letter-spacing: 1px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #c9a961, #e6d5a8);
+            color: #172a3a;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 20px rgba(201, 169, 97, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(201, 169, 97, 0.5);
+        }
+
+        /* About Us Section */
+        .about {
+            padding: 100px 5%;
+            background: #fff;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 3rem;
+            color: #172a3a;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .about-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #c9a961, #e6d5a8);
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: #172a3a;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #c9a961, #e6d5a8);
+        }
+
+        .projects-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-category {
+            margin-bottom: 4rem;
+        }
+
+        .project-category h3 {
+            font-size: 2rem;
+            color: #c9a961;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(201, 169, 97, 0.3);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-carousel {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .project-carousel-slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .project-carousel-slide.active {
+            opacity: 1;
+        }
+
+        .project-carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .carousel-dot.active {
+            background: #c9a961;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(201, 169, 97, 0.8);
+            color: #fff;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project-card:hover .carousel-arrow {
+            opacity: 1;
+        }
+
+        .carousel-arrow.prev {
+            left: 10px;
+        }
+
+        .carousel-arrow.next {
+            right: 10px;
+        }
+
+        .carousel-arrow:hover {
+            background: rgba(201, 169, 97, 1);
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h4 {
+            font-size: 1.5rem;
+            color: #172a3a;
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 5%;
+            background: #172a3a;
+            color: #fff;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info h2 {
+            font-size: 3rem;
+            color: #c9a961;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #e6d5a8;
+        }
+
+        .contact-details {
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: #c9a961;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(201, 169, 97, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #c9a961;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(201, 169, 97, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #c9a961;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #c9a961, #e6d5a8);
+            color: #172a3a;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(201, 169, 97, 0.4);
+        }
+
+        /* Chatbot Widget */
+        .chatbot {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #c9a961, #e6d5a8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(201, 169, 97, 0.4);
+            transition: transform 0.3s;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-button::before {
+            content: '💬';
+            font-size: 1.8rem;
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #172a3a, #2c4a62);
+            color: #c9a961;
+            padding: 20px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-close {
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #c9a961;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-message {
+            padding: 12px 15px;
+            border-radius: 15px;
+            max-width: 85%;
+            word-wrap: break-word;
+        }
+
+        .chat-message.bot {
+            background: #e9ecef;
+            color: #172a3a;
+            align-self: flex-start;
+        }
+
+        .chat-message.user {
+            background: linear-gradient(135deg, #c9a961, #e6d5a8);
+            color: #172a3a;
+            align-self: flex-end;
+        }
+
+        .faq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .faq-button {
+            background: #fff;
+            border: 2px solid #c9a961;
+            color: #172a3a;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .faq-button:hover {
+            background: linear-gradient(135deg, #c9a961, #e6d5a8);
+            color: #172a3a;
+            transform: translateX(5px);
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            background: #fff;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .chat-input button {
+            margin-left: 10px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #c9a961, #e6d5a8);
+            color: #172a3a;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f1b29;
+            color: #c9a961;
+            text-align: center;
+            padding: 30px 5%;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 4%;
+            }
+
+            .logo img {
+                height: 45px;
+            }
+
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background: rgba(23, 42, 58, 0.98);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+                gap: 1.5rem;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-content h2,
+            .section-title,
+            .contact-info h2 {
+                font-size: 2rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-window {
+                width: 300px;
+                height: 450px;
+            }
+
+            .chatbot {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .chat-button {
+                width: 55px;
+                height: 55px;
+            }
+
+            .hero-arrow {
+                width: 45px;
+                height: 45px;
+            }
+
+            .hero-arrow.prev {
+                left: 15px;
+            }
+
+            .hero-arrow.next {
+                right: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.6rem;
+            }
+
+            .cta-button {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+
+            .about-content h2,
+            .section-title,
+            .contact-info h2 {
+                font-size: 1.6rem;
+            }
+
+            .chat-window {
+                width: calc(100vw - 40px);
+                right: -15px;
+            }
+
+            .hero-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .hero-arrow.prev {
+                left: 10px;
+            }
+
+            .hero-arrow.next {
+                right: 10px;
+            }
+
+            .hero-nav {
+                bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23c9a961'/%3E%3Cstop offset='100%25' style='stop-color:%23e6d5a8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='200' height='200' fill='%23172a3a'/%3E%3Cpath d='M70 60 L70 140 L90 140 L90 100 L110 100 L110 140 L130 140 L130 60 Z M90 80 L90 90 L110 90 L110 80 Z M95 85 L95 75 L105 75 L105 85 Z M95 110 L95 120 L105 120 L105 110 Z' fill='url(%23gold)'/%3E%3Cpath d='M135 50 Q135 30 155 30 Q175 30 175 50 L175 150 L135 150 Z M155 70 L155 130' stroke='url(%23gold)' stroke-width='3' fill='none'/%3E%3Ctext x='100' y='185' font-family='Arial' font-size='24' font-weight='bold' fill='url(%23gold)' text-anchor='middle'%3EDHEERAJ%3C/text%3E%3Ctext x='100' y='198' font-family='Arial' font-size='12' fill='url(%23gold)' text-anchor='middle'%3EDEVELOPERS%3C/text%3E%3C/svg%3E" alt="Dheeraj Developers Logo">
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Image Carousel -->
+    <section class="hero" id="home">
+        <div class="hero-carousel">
+            <!-- Slide 1 -->
+            <div class="hero-slide active">
+                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1920&h=1080&fit=crop" alt="Luxury Apartments">
+            </div>
+            <!-- Slide 2 -->
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&h=1080&fit=crop" alt="Commercial Complex">
+            </div>
+            <!-- Slide 3 -->
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920&h=1080&fit=crop" alt="Modern Homes">
+            </div>
+            <!-- Slide 4 -->
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&h=1080&fit=crop" alt="Villa Community">
+            </div>
+            <!-- Slide 5 -->
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&h=1080&fit=crop" alt="Luxury Interiors">
+            </div>
+        </div>
+        <button class="hero-arrow prev" onclick="changeHeroSlide(-1)">‹</button>
+        <button class="hero-arrow next" onclick="changeHeroSlide(1)">›</button>
+        <div class="hero-nav" id="heroNav"></div>
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1>DHEERAJ DEVELOPERS</h1>
+                <p>Building Dreams, Creating Landmarks</p>
+                <a href="#contact" class="cta-button">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-content">
+                <h2>About Us</h2>
+                <p>Dheeraj Developers has been at the forefront of premium real estate development for over a decade. We specialize in creating exceptional residential and commercial spaces that redefine modern living.</p>
+                <p>Our commitment to quality, innovation, and customer satisfaction has made us one of the most trusted names in the industry. Every project we undertake is a testament to our dedication to excellence.</p>
+                <p>With a portfolio spanning luxury apartments, commercial complexes, and integrated townships, we continue to set new benchmarks in real estate development.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800" alt="About Dheeraj Developers">
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <h2 class="section-title">Our Projects</h2>
+        <div class="projects-container">
+            <!-- Residential Projects -->
+            <div class="project-category">
+                <h3>Residential Projects</h3>
+                <div class="project-grid">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-carousel" data-carousel="residential-1">
+                                <div class="project-carousel-slide active">
+                                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&h=600&fit=crop" alt="Dheeraj Heights - Exterior View">
+                                </div>
+                                <div class="project-carousel-slide">
+                                    <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop" alt="Dheeraj Heights - Living Room">
+                                </div>
+                                <div class="project-carousel-slide">
+                                    <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=800&h=600&fit=crop" alt="Dheeraj Heights - Amenities">
+                                </div>
+                                <button class="carousel-arrow prev" onclick="changeSlide(this, -1)">‹</button>
+                                <button class="carousel-arrow next" onclick="changeSlide(this, 1)">›</button>
+                                <div class="carousel-dots"></div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h4>Dheeraj Heights</h4>
+                            <p>Luxurious 3 & 4 BHK apartments with world-class amenities, located in the heart of the city. Features include clubhouse, swimming pool, and landscaped gardens.</p>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-carousel" data-carousel="residential-2">
+                                <div class="project-carousel-slide active">
+                                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&h=600&fit=crop" alt="Emerald Residency - Exterior">
+                                </div>
+                                <div class="project-carousel-slide">
+                                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop" alt="Emerald Residency - Interior">
+                                </div>
+                                <div class="project-carousel-slide">
+                                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop" alt="Emerald Residency - Bedroom">
+                                </div>
+                                <button class="carousel-arrow prev" onclick="changeSlide(this, -1)">‹</button>
+                                <button class="carousel-arrow next" onclick="changeSlide(this, 1)">›</button>
+                                <div class="carousel-dots"></div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h4>Emerald Residency</h4>
+                            <p>Premium 2 & 3 BHK homes designed for modern families. Equipped with smart home technology, 24/7 security, and recreational facilities.</p>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-carousel" data-carousel="residential-3">
+                                <div class="project-carousel-slide active">
+                                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop" alt="Royal Gardens - Villa">
+                                </div>
+                                <div class="project-carousel-slide">
+                                    <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&h=600&fit=crop" alt="Royal Gardens - Garden">
+                                </div>
+                                <div class="project-carousel-slide">
+                                    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&h=600&fit=crop" alt="Royal Gardens - Community">
+                                </div>
+                                <button class="carousel-arrow prev" onclick="changeSlide(this, -1)">‹</button>
+                                <button class="carousel-arrow next" onclick="changeSlide(this, 1)">›</button>
+                                <div class="carousel-dots"></div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h4>Royal Gardens</h4>
+                            <p>Spacious villa plots and independent houses in a gated community. Experience tranquil living with nature at your doorstep.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Commercial Projects -->
+            <div class="project-category">
+                <h3>Commercial Projects</h3>
+                <div class="project-grid">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-carousel" data-carousel="commercial-1">
+                                <div class="project-carousel-slide active">
+                                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=600&fit=crop" alt="Dheeraj Business Hub - Exterior">
+                                </div>
+                                <div class="project-carousel-slide">
+                                    <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&h=600&fit=crop" alt="Dheeraj Business Hub - Office Space">
+                                </div>
+                                <div class="project-carousel-slide">
+                                    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&h=600&fit=crop" alt="Dheeraj Business Hub - Lobby">
+                                </div>
+                                <button class="carousel-arrow prev" onclick="changeSlide(this, -1)">‹</button>
+                                <button class="carousel-arrow next" onclick="changeSlide(this, 1)">›</button>
+                                <div class="carousel-dots"></div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h4>Dheeraj Business Hub</h4>
+                            <p>State-of-the-art commercial complex with premium office spaces, retail outlets, and parking facilities. Strategically located in the business district.</p>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-carousel" data-carousel="commercial-2">
+                                <div class="project-carousel-slide active">
+                                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=600&fit=crop" alt="Tech Park Plaza - Office">
+                                </div>
+                                <div class="project-carousel-slide">
+                                    <img src="https://images.unsplash.com/photo-1497366412874-3415097a27e7?w=800&h=600&fit=crop" alt="Tech Park Plaza - Workspace">
+                                </div>
+                                <div class="project-carousel-slide">
+                                    <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&h=600&fit=crop" alt="Tech Park Plaza - Meeting Room">
+                                </div>
+                                <button class="carousel-arrow prev" onclick="changeSlide(this, -1)">‹</button>
+                                <button class="carousel-arrow next" onclick="changeSlide(this, 1)">›</button>
+                                <div class="carousel-dots"></div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h4>Tech Park Plaza</h4>
+                            <p>Modern IT park offering Grade-A office spaces with cutting-edge infrastructure, high-speed connectivity, and collaborative work environments.</p>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-carousel" data-carousel="commercial-3">
+                                <div class="project-carousel-slide active">
+                                    <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800&h=600&fit=crop" alt="Elite Shopping Mall - Exterior">
+                                </div>
+                                <div class="project-carousel-slide">
+                                    <img src="https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=800&h=600&fit=crop" alt="Elite Shopping Mall - Interior">
+                                </div>
+                                <div class="project-carousel-slide">
+                                    <img src="https://images.unsplash.com/photo-1567449303183-e3d2b3a0d05c?w=800&h=600&fit=crop" alt="Elite Shopping Mall - Atrium">
+                                </div>
+                                <button class="carousel-arrow prev" onclick="changeSlide(this, -1)">‹</button>
+                                <button class="carousel-arrow next" onclick="changeSlide(this, 1)">›</button>
+                                <div class="carousel-dots"></div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h4>Elite Shopping Mall</h4>
+                            <p>Premium retail destination featuring international brands, food courts, multiplex cinema, and entertainment zones spread across multiple floors.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Contact Us</h2>
+                <p>Get in touch with us to discuss your dream property. Our team is ready to assist you.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i>📍</i>
+                        <span>123 Real Estate Avenue, Mumbai, India</span>
+                    </div>
+                    <div class="contact-item">
+                        <i>📞</i>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    <div class="contact-item">
+                        <i>✉️</i>
+                        <span>info@dheerajdevelopers.com</span>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Dheeraj Developers. All Rights Reserved. | Building Excellence Since 2010</p>
+    </footer>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot">
+        <div class="chat-button" id="chatButton"></div>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <span>Chat with Us</span>
+                <span class="chat-close" id="chatClose">×</span>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="chat-message bot">
+                    Hello! Welcome to Dheeraj Developers. How can I assist you today?
+                </div>
+                <div class="faq-options" id="faqOptions">
+                    <button class="faq-button" onclick="handleFAQ('pricing')">💰 What are your pricing options?</button>
+                    <button class="faq-button" onclick="handleFAQ('location')">📍 Where are your projects located?</button>
+                    <button class="faq-button" onclick="handleFAQ('amenities')">🏊 What amenities do you offer?</button>
+                    <button class="faq-button" onclick="handleFAQ('contact')">📞 How can I schedule a site visit?</button>
+                    <button class="faq-button" onclick="handleFAQ('payment')">💳 What are the payment plans?</button>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Type your message...">
+                <button id="chatSend">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.classList.remove('active');
+            });
+        });
+
+        // Hero Image Carousel
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        const heroNav = document.getElementById('heroNav');
+        let currentHeroSlide = 0;
+        let heroAutoplay;
+
+        // Create hero navigation dots
+        heroSlides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('hero-dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToHeroSlide(index));
+            heroNav.appendChild(dot);
+        });
+
+        function updateHeroDots() {
+            document.querySelectorAll('.hero-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentHeroSlide);
+            });
+        }
+
+        function changeHeroSlide(direction) {
+            heroSlides[currentHeroSlide].classList.remove('active');
+            currentHeroSlide = (currentHeroSlide + direction + heroSlides.length) % heroSlides.length;
+            heroSlides[currentHeroSlide].classList.add('active');
+            updateHeroDots();
+            resetHeroAutoplay();
+        }
+
+        function goToHeroSlide(index) {
+            heroSlides[currentHeroSlide].classList.remove('active');
+            currentHeroSlide = index;
+            heroSlides[currentHeroSlide].classList.add('active');
+            updateHeroDots();
+            resetHeroAutoplay();
+        }
+
+        function nextHeroSlide() {
+            changeHeroSlide(1);
+        }
+
+        function resetHeroAutoplay() {
+            clearInterval(heroAutoplay);
+            heroAutoplay = setInterval(nextHeroSlide, 5000);
+        }
+
+        // Start autoplay
+        heroAutoplay = setInterval(nextHeroSlide, 5000);
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Initialize Project Carousels
+        document.querySelectorAll('.project-carousel').forEach(carousel => {
+            const slides = carousel.querySelectorAll('.project-carousel-slide');
+            const dotsContainer = carousel.querySelector('.carousel-dots');
+            
+            // Create dots
+            slides.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.classList.add('carousel-dot');
+                if (index === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(carousel, index));
+                dotsContainer.appendChild(dot);
+            });
+        });
+
+        // Project Carousel Navigation
+        function changeSlide(button, direction) {
+            const carousel = button.closest('.project-carousel');
+            const slides = carousel.querySelectorAll('.project-carousel-slide');
+            const dots = carousel.querySelectorAll('.carousel-dot');
+            let currentIndex = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
+            
+            slides[currentIndex].classList.remove('active');
+            dots[currentIndex].classList.remove('active');
+            
+            currentIndex = (currentIndex + direction + slides.length) % slides.length;
+            
+            slides[currentIndex].classList.add('active');
+            dots[currentIndex].classList.add('active');
+        }
+
+        function goToSlide(carousel, index) {
+            const slides = carousel.querySelectorAll('.project-carousel-slide');
+            const dots = carousel.querySelectorAll('.carousel-dot');
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+
+        // Chatbot Functionality
+        const chatButton = document.getElementById('chatButton');
+        const chatWindow = document.getElementById('chatWindow');
+        const chatClose = document.getElementById('chatClose');
+        const chatBody = document.getElementById('chatBody');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+
+        chatButton.addEventListener('click', () => {
+            chatWindow.classList.toggle('active');
+        });
+
+        chatClose.addEventListener('click', () => {
+            chatWindow.classList.remove('active');
+        });
+
+        chatSend.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (message) {
+                addChatMessage(message, 'user');
+                chatInput.value = '';
+                
+                setTimeout(() => {
+                    addChatMessage('Thank you for your message! Our team will get back to you shortly. For immediate assistance, please call +91 98765 43210.', 'bot');
+                }, 1000);
+            }
+        }
+
+        function addChatMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('chat-message', sender);
+            messageDiv.textContent = text;
+            chatBody.appendChild(messageDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function handleFAQ(type) {
+            const responses = {
+                pricing: 'Our projects range from ₹50 lakhs to ₹5 crores depending on the property type and location. We offer flexible payment plans. Would you like to schedule a meeting with our sales team?',
+                location: 'We have projects across Mumbai, Pune, and Bangalore. Our residential projects are in prime locations with excellent connectivity. Which city are you interested in?',
+                amenities: 'Our properties feature clubhouse, swimming pool, gym, landscaped gardens, 24/7 security, power backup, and children\'s play area. Premium projects also include spa, sports facilities, and more.',
+                contact: 'You can schedule a site visit by calling +91 98765 43210 or emailing info@dheerajdevelopers.com. Our team is available Monday to Saturday, 10 AM to 6 PM.',
+                payment: 'We offer flexible payment plans including construction-linked plans, down payment plans, and bank loan assistance. EMI options are also available with leading banks.'
+            };
+            
+            addChatMessage(responses[type], 'bot');
+        }
+
+        // Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(contactForm);
+            const name = formData.get('name');
+            
+            alert(`Thank you, ${name}! Your message has been received. Our team will contact you within 24 hours.`);
+            contactForm.reset();
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.padding = '0.5rem 5%';
+            } else {
+                nav.style.padding = '1rem 5%';
+            }
+        });
+    </script>
+</body>
+</html>
