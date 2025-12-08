@@ -215,6 +215,12 @@
             z-index: 2;
         }
 
+        @media (max-width: 768px) {
+            .hero-overlay {
+                background: linear-gradient(135deg, rgba(23, 42, 58, 0.65), rgba(23, 42, 58, 0.3));
+            }
+        }
+
         .hero-content {
             color: #fff;
             max-width: 800px;
@@ -238,22 +244,44 @@
             letter-spacing: 1px;
         }
 
-        .cta-button {
+        .hero-content .btn-wrapper {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-content a {
             display: inline-block;
             padding: 15px 40px;
-            background: linear-gradient(135deg, #c9a961, #e6d5a8);
-            color: #172a3a;
             text-decoration: none;
             border-radius: 50px;
             font-weight: 600;
             font-size: 1.1rem;
             transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .hero-content .btn-primary {
+            background: linear-gradient(135deg, #c9a961, #e6d5a8);
+            color: #172a3a;
             box-shadow: 0 5px 20px rgba(201, 169, 97, 0.3);
         }
 
-        .cta-button:hover {
+        .hero-content .btn-primary:hover {
             transform: translateY(-3px);
             box-shadow: 0 8px 30px rgba(201, 169, 97, 0.5);
+        }
+
+        .hero-content .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .hero-content .btn-secondary:hover {
+            background: white;
+            color: #172a3a;
+            transform: translateY(-3px);
         }
 
         /* About Us Section */
@@ -487,7 +515,7 @@
         /* Contact Section */
         .contact {
             padding: 100px 5%;
-            background: #172a3a;
+            background: #16243E;
             color: #fff;
         }
 
@@ -497,6 +525,21 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 60px;
+        }
+
+        .map-container {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+            display: block;
         }
 
         .contact-info h2 {
@@ -790,6 +833,19 @@
                 font-size: 1rem;
             }
 
+            .hero-content .btn-wrapper {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-content a {
+                width: 100%;
+                max-width: 280px;
+                text-align: center;
+                padding: 14px 30px;
+                font-size: 1rem;
+            }
+
             .about-container {
                 grid-template-columns: 1fr;
                 gap: 30px;
@@ -804,6 +860,10 @@
             .contact-container {
                 grid-template-columns: 1fr;
                 gap: 40px;
+            }
+
+            .map-container iframe {
+                height: 300px;
             }
 
             .project-grid {
@@ -824,19 +884,6 @@
                 width: 55px;
                 height: 55px;
             }
-
-            .hero-arrow {
-                width: 45px;
-                height: 45px;
-            }
-
-            .hero-arrow.prev {
-                left: 15px;
-            }
-
-            .hero-arrow.next {
-                right: 15px;
-            }
         }
 
         @media (max-width: 480px) {
@@ -844,9 +891,13 @@
                 font-size: 1.6rem;
             }
 
-            .cta-button {
-                padding: 12px 30px;
-                font-size: 1rem;
+            .hero-content p {
+                font-size: 0.95rem;
+            }
+
+            .hero-content a {
+                padding: 12px 25px;
+                font-size: 0.95rem;
             }
 
             .about-content h2,
@@ -860,22 +911,12 @@
                 right: -15px;
             }
 
-            .hero-arrow {
-                width: 40px;
-                height: 40px;
-                font-size: 1.2rem;
+            .project-info {
+                padding: 20px;
             }
 
-            .hero-arrow.prev {
-                left: 10px;
-            }
-
-            .hero-arrow.next {
-                right: 10px;
-            }
-
-            .hero-nav {
-                bottom: 20px;
+            .project-info h4 {
+                font-size: 1.3rem;
             }
         }
     </style>
@@ -899,38 +940,21 @@
         </div>
     </nav>
 
-    <!-- Hero Section with Image Carousel -->
+    <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="hero-carousel">
-            <!-- Slide 1 -->
             <div class="hero-slide active">
-                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1920&h=1080&fit=crop" alt="Luxury Apartments">
-            </div>
-            <!-- Slide 2 -->
-            <div class="hero-slide">
                 <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&h=1080&fit=crop" alt="Commercial Complex">
             </div>
-            <!-- Slide 3 -->
-            <div class="hero-slide">
-                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920&h=1080&fit=crop" alt="Modern Homes">
-            </div>
-            <!-- Slide 4 -->
-            <div class="hero-slide">
-                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&h=1080&fit=crop" alt="Villa Community">
-            </div>
-            <!-- Slide 5 -->
-            <div class="hero-slide">
-                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&h=1080&fit=crop" alt="Luxury Interiors">
-            </div>
         </div>
-        <button class="hero-arrow prev" onclick="changeHeroSlide(-1)">‹</button>
-        <button class="hero-arrow next" onclick="changeHeroSlide(1)">›</button>
-        <div class="hero-nav" id="heroNav"></div>
         <div class="hero-overlay">
             <div class="hero-content">
                 <h1>DHEERAJ DEVELOPERS</h1>
                 <p>Building Dreams, Creating Landmarks</p>
-                <a href="#contact" class="cta-button">Get In Touch</a>
+                <div class="btn-wrapper">
+                    <a href="#projects" class="btn-primary">View Projects</a>
+                    <a href="#contact" class="btn-secondary">Get In Touch</a>
+                </div>
             </div>
         </div>
     </section>
@@ -1124,7 +1148,7 @@
                 </div>
             </div>
             <div class="contact-form">
-                <form id="contactForm">
+                <form action="send-email.php" method="POST">
                     <div class="form-group">
                         <label for="name">Full Name</label>
                         <input type="text" id="name" name="name" required>
@@ -1144,6 +1168,9 @@
                     <button type="submit" class="submit-btn">Send Message</button>
                 </form>
             </div>
+        </div>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.9373093788895!2d72.8776559!3d19.0759837!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648c69!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
     </section>
 
@@ -1197,54 +1224,7 @@
             });
         });
 
-        // Hero Image Carousel
-        const heroSlides = document.querySelectorAll('.hero-slide');
-        const heroNav = document.getElementById('heroNav');
-        let currentHeroSlide = 0;
-        let heroAutoplay;
 
-        // Create hero navigation dots
-        heroSlides.forEach((_, index) => {
-            const dot = document.createElement('div');
-            dot.classList.add('hero-dot');
-            if (index === 0) dot.classList.add('active');
-            dot.addEventListener('click', () => goToHeroSlide(index));
-            heroNav.appendChild(dot);
-        });
-
-        function updateHeroDots() {
-            document.querySelectorAll('.hero-dot').forEach((dot, index) => {
-                dot.classList.toggle('active', index === currentHeroSlide);
-            });
-        }
-
-        function changeHeroSlide(direction) {
-            heroSlides[currentHeroSlide].classList.remove('active');
-            currentHeroSlide = (currentHeroSlide + direction + heroSlides.length) % heroSlides.length;
-            heroSlides[currentHeroSlide].classList.add('active');
-            updateHeroDots();
-            resetHeroAutoplay();
-        }
-
-        function goToHeroSlide(index) {
-            heroSlides[currentHeroSlide].classList.remove('active');
-            currentHeroSlide = index;
-            heroSlides[currentHeroSlide].classList.add('active');
-            updateHeroDots();
-            resetHeroAutoplay();
-        }
-
-        function nextHeroSlide() {
-            changeHeroSlide(1);
-        }
-
-        function resetHeroAutoplay() {
-            clearInterval(heroAutoplay);
-            heroAutoplay = setInterval(nextHeroSlide, 5000);
-        }
-
-        // Start autoplay
-        heroAutoplay = setInterval(nextHeroSlide, 5000);
 
         // Smooth Scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1352,17 +1332,7 @@
             addChatMessage(responses[type], 'bot');
         }
 
-        // Contact Form Submission
-        const contactForm = document.getElementById('contactForm');
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            const formData = new FormData(contactForm);
-            const name = formData.get('name');
-            
-            alert(`Thank you, ${name}! Your message has been received. Our team will contact you within 24 hours.`);
-            contactForm.reset();
-        });
+
 
         // Navbar scroll effect
         window.addEventListener('scroll', () => {
